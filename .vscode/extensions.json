@@ -1,0 +1,11 @@
+{
+  "recommendations": [
+    "esbenp.prettier-vscode",
+    "dbaeumer.vscode-eslint",
+    "ms-vsliveshare.vsliveshare",
+    "vitest.explorer",
+    "bradlc.vscode-tailwindcss",
+    "mtxr.sqltools",
+    "eamodio.gitlens"
+  ]
+}

@@ -1,0 +1,69 @@
+/* Design tokens. Status colours are semantic and always paired with a shape (see StatusIcon). */
+:root {
+  --bg: #eef1f5;
+  --panel: #ffffff;
+  --panel-2: #f5f7fa;
+  --ink: #121821;
+  --muted: #5a6676;
+  --line: #dbe1e9;
+  --accent: #1d57d0;
+  --accent-ink: #ffffff;
+  --accent-soft: #e3ebfb;
+  --ok: #17834a;
+  --warn: #b86e00;
+  --bad: #c4321f;
+  --closed: #6b7482;
+  --ok-soft: #e1f3e8;
+  --warn-soft: #fbefd9;
+  --bad-soft: #fbe4e0;
+  --closed-soft: #eceef1;
+  --shadow: 0 8px 28px rgba(18, 24, 33, 0.14);
+  --f-display: 'Overpass', 'Segoe UI', system-ui, sans-serif;
+  --f-body: 'Overpass', 'Segoe UI', system-ui, sans-serif;
+  --f-mono: 'Overpass Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #0c1016;
+    --panel: #141a23;
+    --panel-2: #1a212c;
+    --ink: #e7ecf3;
+    --muted: #9aa6b6;
+    --line: #273141;
+    --accent: #5f8fff;
+    --accent-ink: #0b1020;
+    --accent-soft: #1c2a4a;
+    --ok: #3fc47c;
+    --warn: #f0a83a;
+    --bad: #ff6b57;
+    --closed: #8b95a5;
+    --ok-soft: #14301f;
+    --warn-soft: #33260f;
+    --bad-soft: #3a1915;
+    --closed-soft: #222935;
+    --shadow: 0 8px 28px rgba(0, 0, 0, 0.5);
+    color-scheme: dark;
+  }
+}
+:root[data-theme='dark'] {
+  --bg: #0c1016;
+  --panel: #141a23;
+  --panel-2: #1a212c;
+  --ink: #e7ecf3;
+  --muted: #9aa6b6;
+  --line: #273141;
+  --accent: #5f8fff;
+  --accent-ink: #0b1020;
+  --accent-soft: #1c2a4a;
+  --ok: #3fc47c;
+  --warn: #f0a83a;
+  --bad: #ff6b57;
+  --closed: #8b95a5;
+  --ok-soft: #14301f;
+  --warn-soft: #33260f;
+  --bad-soft: #3a1915;
+  --closed-soft: #222935;
+  --shadow: 0 8px 28px rgba(0, 0, 0, 0.5);
+  color-scheme: dark;
+}
