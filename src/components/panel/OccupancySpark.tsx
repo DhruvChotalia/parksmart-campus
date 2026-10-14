@@ -21,7 +21,7 @@ export function OccupancySpark({
   for (let t = -120; t <= 120; t += 6)
     pts.push([t, occupancyAt(lot, minute + t) * (accessible ? ACC_FACTOR : 1)]);
   const X = (t: number) => pad + ((t + 120) / 240) * (W - 2 * pad);
-  const Y = (f: number) => H - 16 - f * (H - 24);
+  const Y = (f: number) => H - 16 - f * (H - 30);
   const line = pts.map((p, i) => `${i ? 'L' : 'M'}${X(p[0]).toFixed(1)} ${Y(p[1]).toFixed(1)}`).join(' ');
   const past = pts.filter((p) => p[0] <= 0);
   const area = `M${X(-120)} ${Y(0)} ${past.map((p) => `L${X(p[0]).toFixed(1)} ${Y(p[1]).toFixed(1)}`).join(' ')} L${X(0)} ${Y(0)}Z`;
