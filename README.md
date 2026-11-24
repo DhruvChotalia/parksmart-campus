@@ -88,7 +88,7 @@ The simulator still runs from one teammate's laptop (`npm run simulate`) during 
   night mode with lit windows
 - **2D map** (SVG): every stall drawn, pan and zoom, keyboard-reachable pins, works without WebGL
 - Save my spot (tap the stall or take the suggested one) and Find my car with a route back
-- Optional status-change alerts ("Lot A is now full, try Lot B")
+- Optional status-change alerts ("Lot P4 is now full, try Lot P3")
 - Status always shown by **shape and colour**; screen-reader labels; reduced-motion support; light and dark themes
 
 **Staff console** (`/#/admin`)

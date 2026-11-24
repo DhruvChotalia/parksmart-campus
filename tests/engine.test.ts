@@ -17,7 +17,7 @@ describe('stall layout', () => {
       const a = buildLot(def);
       const b = buildLot(def);
       expect(a.cap).toBe(b.cap);
-      expect(a.cap).toBeGreaterThan(20);
+      expect(a.cap).toBeGreaterThan(10); // short-term lots P2 and P10 are small
       for (const s of a.stalls) {
         expect(s.x).toBeGreaterThan(def.x1);
         expect(s.x).toBeLessThan(def.x2);
@@ -27,38 +27,39 @@ describe('stall layout', () => {
     }
   });
   it('creates the requested accessible and EV stalls', () => {
-    expect(L.F.capAcc).toBe(12);
-    expect(L.A.capEv).toBe(4);
+    expect(L.P3.capAcc).toBe(6);
+    expect(L.P9.capEv).toBe(10);
+    expect(L.P2.capEv).toBe(10); // more chargers than one row: spills onto the next row
   });
 });
 
 describe('occupancy model', () => {
   it('stays between 0 and 1 all day and peaks mid-morning', () => {
     for (let m = 0; m < 1440; m += 15) {
-      const f = occupancyAt(L.B, m);
+      const f = occupancyAt(L.P4, m);
       expect(f).toBeGreaterThanOrEqual(0);
       expect(f).toBeLessThanOrEqual(1);
     }
-    expect(occupancyAt(L.B, 620)).toBeGreaterThan(occupancyAt(L.B, 420));
+    expect(occupancyAt(L.P4, 620)).toBeGreaterThan(occupancyAt(L.P4, 420));
   });
   it('closed lots are empty', () => {
-    expect(occupancyAt(L.G, 600)).toBe(0);
+    expect(occupancyAt(L.P7, 600)).toBe(0);
   });
   it('round-trips the occupancy string', () => {
-    const occ = seedLot(L.A, 600, mulberry32(1));
-    expect(decodeOcc(encodeOcc(occ), L.A.cap)).toEqual(occ);
+    const occ = seedLot(L.P1, 600, mulberry32(1));
+    expect(decodeOcc(encodeOcc(occ), L.P1.cap)).toEqual(occ);
   });
   it('never moves a protected (saved) car', () => {
     const rng = mulberry32(3);
-    const occ = seedLot(L.B, 600, rng, 5);
-    for (let t = 0; t < 400; t++) stepLot(L.B, occ, 600 + t * 2, rng, 5);
+    const occ = seedLot(L.P4, 600, rng, 5);
+    for (let t = 0; t < 400; t++) stepLot(L.P4, occ, 600 + t * 2, rng, 5);
     expect(occ[5]).toBe(1);
   });
 });
 
 describe('walking routes', () => {
   it('finds a route that never passes through a building', () => {
-    const r = lotToBuilding(L.E, B.lib)!;
+    const r = lotToBuilding(L.P6, B.lib)!;
     expect(r).not.toBeNull();
     for (let k = 1; k < r.pts.length - 1; k++) {
       for (const b of BUILDINGS) expect(rectDist(r.pts[k][0], r.pts[k][1], b)).toBeGreaterThan(0);
@@ -66,10 +67,10 @@ describe('walking routes', () => {
     expect(r.minutes).toBeGreaterThan(1);
   });
   it('nearby lots are faster than far lots', () => {
-    expect(lotToBuilding(L.F, B.aca)!.minutes).toBeLessThan(lotToBuilding(L.D, B.aca)!.minutes);
+    expect(lotToBuilding(L.P4, B.d)!.minutes).toBeLessThan(lotToBuilding(L.P8, B.d)!.minutes);
   });
   it('routes from any stall to any building', () => {
-    const s = L.A.stalls[0];
+    const s = L.P1.stalls[0];
     expect(routeTo(s.x, s.z, B.res)).not.toBeNull();
   });
 });
@@ -77,28 +78,30 @@ describe('walking routes', () => {
 describe('ranking and permits', () => {
   const occ = Object.fromEntries(lots.map((l) => [l.id, new Uint8Array(l.cap)]));
   it('applies permit rules', () => {
-    expect(isEligible(L.C, student)).toBe(false);
-    expect(isEligible(L.A, { permit: 'staff', accessible: false })).toBe(true);
-    expect(isEligible(L.F, { permit: 'student', accessible: true })).toBe(true);
-    expect(isEligible(L.D, { permit: 'visitor', accessible: false })).toBe(true);
+    expect(isEligible(L.P10, student)).toBe(false); // short-term: permits not valid
+    expect(isEligible(L.P6, student)).toBe(false);
+    expect(isEligible(L.P1, { permit: 'staff', accessible: false })).toBe(true);
+    expect(isEligible(L.P10, { permit: 'student', accessible: true })).toBe(true);
+    expect(isEligible(L.P2, { permit: 'visitor', accessible: false })).toBe(true);
   });
   it('never recommends a closed or ineligible lot', () => {
-    const best = bestLot(lots, occ, student, B.aca)!;
+    const best = bestLot(lots, occ, student, B.d)!;
     expect(best.lot.closed).toBe(false);
     expect(best.info.eligible).toBe(true);
   });
   it('marks a full lot as Full and skips it', () => {
-    const full = { ...occ, B: new Uint8Array(L.B.cap).fill(1) };
-    expect(lotInfo(L.B, full.B, student).st).toBe('fu');
-    expect(bestLot(lots, full, student, B.aca)!.lot.id).not.toBe('B');
+    const top = bestLot(lots, occ, student, B.d)!.lot;
+    const full = { ...occ, [top.id]: new Uint8Array(top.cap).fill(1) };
+    expect(lotInfo(top, full[top.id], student).st).toBe('fu');
+    expect(bestLot(lots, full, student, B.d)!.lot.id).not.toBe(top.id);
   });
   it('ranks by walking time for an empty campus', () => {
-    const r = rankLots(lots, occ, student, B.eng).filter((x) => x.info.eligible && !x.lot.closed);
+    const r = rankLots(lots, occ, student, B.k).filter((x) => x.info.eligible && !x.lot.closed);
     const sorted = [...r].sort((a, b) => a.score - b.score);
     expect(sorted[0].walk!).toBeLessThanOrEqual(sorted[sorted.length - 1].walk!);
   });
   it('forecasts when a busy lot fills', () => {
-    expect(forecastFull(L.A, 480, student)).not.toBeNull();
+    expect(forecastFull(L.P4, 480, student)).not.toBeNull();
   });
 });
 

@@ -43,15 +43,15 @@ describe('list-view directions', () => {
   });
 
   it('describes lot entrances from the driveway position', () => {
-    expect(lotEntrance(L.B)).toBe('west'); // driveway x 176–184, lot starts at x 184
+    expect(lotEntrance(L.P9)).toBe('east'); // garage driveway runs east to the loop road
     for (const lot of lots) expect(['north', 'south', 'east', 'west']).toContain(lotEntrance(lot));
   });
 
   it('gives row and stall numbers that match the stall label', () => {
-    const s = L.A.stalls[L.A.per + 3];
-    const steps = stallSteps(L.A, s);
-    expect(steps[1].text).toBe(`Go to row 2 of ${L.A.rows}`);
-    expect(steps[2].text).toBe(`Stall 4 of ${L.A.per}`);
+    const s = L.P1.stalls[L.P1.per + 3];
+    const steps = stallSteps(L.P1, s);
+    expect(steps[1].text).toBe(`Go to row 2 of ${L.P1.rows}`);
+    expect(steps[2].text).toBe(`Stall 4 of ${L.P1.per}`);
     expect(B.lib).toBeDefined();
   });
 });

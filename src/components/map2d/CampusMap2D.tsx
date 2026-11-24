@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type PointerEvent as RPointerEvent } from 'react';
-import { BUILDINGS, RING, STATUS_NAME, WORLD, roadRects } from '../../data/campus';
+import { BUILDINGS, ROADS, STATUS_NAME, WORLD, footprints, roadRects } from '../../data/campus';
 import { prefersReducedMotion } from '../../hooks/useDarkMode';
 import { stallLabel } from '../../lib/layout';
 import { lotInfo } from '../../lib/ranking';
@@ -15,6 +15,13 @@ interface View {
   w: number;
 }
 const HOME: View = { cx: 0, cz: 0, w: 520 };
+
+/** Dashed centre lines along the public streets. */
+const ROAD_LINES = ROADS.filter((r) => r.line)
+  .map(({ r: [x1, x2, z1, z2] }) =>
+    x2 - x1 > z2 - z1 ? `M${x1} ${(z1 + z2) / 2} H${x2}` : `M${(x1 + x2) / 2} ${z1} V${z2}`,
+  )
+  .join(' ');
 const CAR_FILL = ['#d9dde3', '#2b2f36', '#8d939b', '#b3282d', '#2c4f8f', '#f2f2ef', '#4c5a49', '#6b4a33'];
 
 function LotShape({
@@ -113,7 +120,8 @@ function LotPin2D({ lot, k }: { lot: Lot; k: number }) {
         : String(info.relFree)
       : 'Permit';
   const colour = `var(--${statusVar(info.st)})`;
-  const w = 34 + text.length * 7.5;
+  const idW = Math.max(20, lot.id.length * 8.5 + 4); // P1 … P10
+  const w = idW + 14 + text.length * 7.5;
   return (
     <g
       transform={`translate(${lot.cx} ${lot.cz}) scale(${k})`}
@@ -138,9 +146,9 @@ function LotPin2D({ lot, k }: { lot: Lot; k: number }) {
         strokeWidth={2}
       />
       <path d="M-6 -5 L0 2 L6 -5Z" fill={colour} />
-      <circle cx={-w / 2 + 13} cy={-17} r={10} fill={colour} />
+      <rect x={-w / 2 + 3} y={-27} width={idW} height={20} rx={10} fill={colour} />
       <text
-        x={-w / 2 + 13}
+        x={-w / 2 + 3 + idW / 2}
         y={-12.5}
         textAnchor="middle"
         fontSize={13}
@@ -151,7 +159,7 @@ function LotPin2D({ lot, k }: { lot: Lot; k: number }) {
         {lot.id}
       </text>
       <text
-        x={-w / 2 + 28}
+        x={-w / 2 + idW + 9}
         y={-12.5}
         fontSize={13}
         fontWeight={800}
@@ -314,10 +322,33 @@ export default function CampusMap2D() {
         {roads.map(([x1, x2, z1, z2], i) => (
           <rect key={i} className="road" x={x1} y={z1} width={x2 - x1} height={z2 - z1} />
         ))}
-        <path
-          className="roadline"
-          d={`M${-RING.X} ${-RING.Z} H${RING.X} V${RING.Z} H${-RING.X} Z M0 ${RING.Z + 6} V175`}
-        />
+        <path className="roadline" d={ROAD_LINES} />
+        {ROADS.filter((r) => r.name).map(({ name, r: [x1, x2, z1, z2] }) => {
+          const vertical = z2 - z1 > x2 - x1;
+          // Label sits beside the street, a little in from the campus edge.
+          const cx = vertical ? (x1 + x2) / 2 : x1 + (x2 - x1) * 0.42;
+          const cz = vertical ? z1 + (z2 - z1) * 0.55 : (z1 + z2) / 2;
+          return (
+            <g
+              key={name}
+              transform={`translate(${cx} ${cz}) scale(${k}) rotate(${vertical ? -90 : 0})`}
+              style={{ pointerEvents: 'none' }}
+            >
+              <text
+                textAnchor="middle"
+                y={4}
+                fontSize={11}
+                fontWeight={700}
+                className="rname"
+                strokeWidth={7}
+                paintOrder="stroke"
+                fontFamily="var(--f-body)"
+              >
+                {name}
+              </text>
+            </g>
+          );
+        })}
         {WALKWAYS.map(([x1, x2, z1, z2], i) => (
           <rect key={i} className="walk" x={x1} y={z1} width={x2 - x1} height={z2 - z1} />
         ))}
@@ -327,9 +358,9 @@ export default function CampusMap2D() {
         {lots.map((lot) => (
           <LotShape key={`${lot.id}-${lot.cap}`} lot={lot} k={k} onPick={onPickLot} />
         ))}
-        {BUILDINGS.map((b) => (
+        {BUILDINGS.flatMap(footprints).map((b, i) => (
           <rect
-            key={b.id}
+            key={`${b.id}-${i}`}
             className={`bld${dest === b.id ? ' dest' : ''}`}
             x={b.x1}
             y={b.z1}

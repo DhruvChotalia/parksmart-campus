@@ -1,6 +1,6 @@
 import { useEffect, useMemo } from 'react';
 import * as THREE from 'three';
-import { BUILDINGS } from '../../data/campus';
+import { BUILDINGS, footprints } from '../../data/campus';
 import { useParkStore } from '../../store/useParkStore';
 import type { Building } from '../../types';
 import type { ScenePalette } from './palette';
@@ -66,8 +66,8 @@ export function Buildings({ pal }: { pal: ScenePalette }) {
   const dest = useParkStore((s) => s.dest);
   return (
     <group>
-      {BUILDINGS.map((b) => (
-        <BuildingMesh key={b.id} b={b} pal={pal} isDest={dest === b.id} />
+      {BUILDINGS.flatMap(footprints).map((b, i) => (
+        <BuildingMesh key={`${b.id}-${i}`} b={b} pal={pal} isDest={dest === b.id} />
       ))}
     </group>
   );

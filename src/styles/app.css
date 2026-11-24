@@ -754,9 +754,10 @@ a {
 .pin .pl {
   display: grid;
   place-items: center;
-  width: 22px;
+  min-width: 22px;
   height: 22px;
-  border-radius: 50%;
+  padding: 0 4px;
+  border-radius: 11px;
   background: currentColor;
   font-family: var(--f-display);
   font-size: 13px;
@@ -799,6 +800,16 @@ a {
   cursor: pointer;
   border: 1px solid var(--line);
   user-select: none;
+}
+.rlabel {
+  font-size: 11px;
+  font-weight: 700;
+  color: #f4f6f8;
+  background: #50565f; /* the 3D road colour, so the label hides the centre line */
+  padding: 1px 6px 0;
+  border-radius: 4px;
+  white-space: nowrap;
+  letter-spacing: 0.02em;
 }
 .blabel.dest {
   background: var(--accent);
@@ -1084,6 +1095,11 @@ a {
 .map2d .road {
   fill: #5a6069;
 }
+.map2d .rname {
+  fill: #f4f6f8;
+  stroke: #5a6069; /* same as the road, so the label hides the centre line */
+  letter-spacing: 0.02em;
+}
 .map2d .roadline {
   stroke: #f3d36b;
   stroke-dasharray: 4 4;
@@ -1149,6 +1165,12 @@ a {
   :root:not([data-theme='light']) .map2d .road {
     fill: #2a2f37;
   }
+  :root:not([data-theme='light']) .map2d .rname {
+    stroke: #2a2f37;
+  }
+  :root:not([data-theme='light']) .rlabel {
+    background: #2a2f37;
+  }
   :root:not([data-theme='light']) .map2d .walk {
     fill: #4d4b45;
   }
@@ -1168,6 +1190,12 @@ a {
 }
 :root[data-theme='dark'] .map2d .road {
   fill: #2a2f37;
+}
+:root[data-theme='dark'] .map2d .rname {
+  stroke: #2a2f37;
+}
+:root[data-theme='dark'] .rlabel {
+  background: #2a2f37;
 }
 :root[data-theme='dark'] .map2d .walk {
   fill: #4d4b45;

@@ -40,12 +40,17 @@ unfamiliar with the campus (visitor persona).
 
 ## Tasks
 
+The campus is Seneca's Newnham Campus, traced from the official campus map. Permit rules follow
+Seneca's: Term/Weekly permits in Lots 1, 3, 4, 5, 7 and the Parking Garage; Lots 2 and 10 are
+short-term (Honk Zone 3801). "Visitor" in the app means paying by phone with Honk. P6 and P8 are
+modelled as Faculty/Staff, which is an assumption.
+
 | # | Scenario (read aloud) | Setup | Success = |
 | --- | --- | --- | --- |
-| T1 | "You're a student with a 9:00 class in Academic Hall. Find where to park." | 8:45 AM rush | Picks Lot B or another eligible lot with space |
-| T2 | "Lot C looks closest. Can you park there?" | same | Recognises the permit restriction without help |
-| T3 | "You're visiting for a campus tour at the Welcome Centre." | Visitor profile, 10:30 AM peak | Picks Lot D or E (visitor lots) |
-| T4 | "You use a wheelchair and are going to the Library." | Accessible on, Lot F set to *Almost full* | Picks a lot with accessible stalls free |
+| T1 | "You're a student with a 9:00 class in Building D. Find where to park." | 8:45 AM rush | Picks P3 or P4 (2-min walk), or another eligible lot with space |
+| T2 | "You have a term permit and a class in Building K (CITE). P10 is right beside it. Can you park there?" | same | Recognises P10 is short-term (Honk Zone 3801) and term permits aren't valid, without help |
+| T3 | "You're visiting for an info session in Building K (CITE)." | Visitor profile, 10:30 AM peak | Picks P10 (1-min walk, short-term) or another lot payable by Honk |
+| T4 | "You use a wheelchair and are going to the Library." | Accessible on, P2 set to *Almost full* | Picks a lot with accessible stalls free |
 | T5 | "You've parked. Save where your car is." | Any | Car saved in the right lot |
 | T6 | "Class is over. Find your way back to your car." | Any | Uses Find my car (List: My car tab) and follows the route or steps |
 | T7 | "An alert just arrived. What should you do?" | Staff console: set the participant's lot to *Full* | Notices the alert and switches lots |

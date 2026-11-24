@@ -17,9 +17,9 @@ export class LocalSource implements ParkingSource {
   private broadcasts: Broadcast[] = [
     {
       id: 'seed-1',
-      lotId: 'G',
-      title: 'Lot G closed until Friday',
-      body: 'Line repainting. Student permit holders can use Lot A or Lot B.',
+      lotId: 'P7',
+      title: 'P7 closed today',
+      body: 'Event setup. Term/Weekly permit holders can use P1, P3 or the Parking Garage (P9).',
       severity: 'warn',
       createdAt: new Date().toISOString(),
     },

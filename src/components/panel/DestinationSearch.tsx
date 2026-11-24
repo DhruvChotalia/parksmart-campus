@@ -3,7 +3,7 @@ import { BUILDINGS } from '../../data/campus';
 import { buildingById, useParkStore } from '../../store/useParkStore';
 import type { Building } from '../../types';
 
-const QUICK = ['lib', 'aca', 'eng', 'stu', 'wel'];
+const QUICK = ['lib', 'a', 'd', 'k', 'dome'];
 
 function search(q: string): { b: Building; hint: string }[] {
   const t = q.trim().toLowerCase();

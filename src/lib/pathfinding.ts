@@ -1,4 +1,4 @@
-import { BUILDINGS, METRES_PER_UNIT, WALK_SPEED_M_PER_MIN, WORLD } from '../data/campus';
+import { BUILDINGS, METRES_PER_UNIT, WALK_SPEED_M_PER_MIN, WORLD, footprints } from '../data/campus';
 import type { Building, Lot, Point, Rect } from '../types';
 
 /**
@@ -19,7 +19,7 @@ function grid(): Uint8Array {
     for (let i = 0; i < GW; i++) {
       const x = GX0 + (i + 0.5) * CELL;
       const z = GZ0 + (j + 0.5) * CELL;
-      for (const b of BUILDINGS)
+      for (const b of BUILDINGS.flatMap(footprints))
         if (x > b.x1 - 0.8 && x < b.x2 + 0.8 && z > b.z1 - 0.8 && z < b.z2 + 0.8) {
           blocked[j * GW + i] = 1;
           break;

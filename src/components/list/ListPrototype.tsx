@@ -33,7 +33,7 @@ type Screen =
   | 'profile';
 type Tab = 'home' | 'search' | 'car' | 'profile';
 
-const QUICK = ['lib', 'aca', 'eng', 'stu', 'wel'];
+const QUICK = ['lib', 'a', 'd', 'k', 'dome'];
 const PERMITS: { id: UserPermit; label: string }[] = [
   { id: 'student', label: 'Student' },
   { id: 'staff', label: 'Faculty / Staff' },
