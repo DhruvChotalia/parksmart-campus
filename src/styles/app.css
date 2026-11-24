@@ -304,7 +304,7 @@ a {
 }
 .chip:hover {
   color: var(--ink);
-  border-color: var(--muted);
+  border-color: var(--rose);
 }
 .chip[aria-pressed='true'] {
   background: var(--accent);
@@ -467,7 +467,7 @@ a {
   width: 100%;
 }
 .row:hover {
-  border-color: var(--muted);
+  border-color: var(--rose);
 }
 .row .lotmark {
   width: 36px;

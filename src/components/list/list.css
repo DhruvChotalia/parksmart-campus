@@ -120,7 +120,7 @@
   margin-bottom: 10px;
 }
 .lp-searchbtn:hover {
-  border-color: var(--accent);
+  border-color: var(--rose);
 }
 .lp-input {
   margin: 8px 0 10px;
@@ -167,7 +167,7 @@
   color: var(--ink);
 }
 .lp-lot:hover {
-  border-color: var(--accent);
+  border-color: var(--rose);
 }
 .lp-lot.best {
   border: 2px solid var(--accent);
@@ -244,9 +244,11 @@
   cursor: pointer;
   color: var(--ink);
 }
-.lp-dest.on,
-.lp-dest:hover {
+.lp-dest.on {
   border-color: var(--accent);
+}
+.lp-dest:hover {
+  border-color: var(--rose);
 }
 .lp-dest span {
   flex: 1;

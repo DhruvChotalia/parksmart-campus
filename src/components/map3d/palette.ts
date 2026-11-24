@@ -20,12 +20,12 @@ export function scenePalette(dark: boolean) {
     sun: dark ? 0.38 : 1.05,
     sunColor: dark ? '#a9b9e6' : '#ffffff',
     windowsGlow: dark ? 0.85 : 0,
-    accent: cssVar('--accent') || '#1d57d0',
+    accent: cssVar('--accent') || '#da291c',
     status: {
-      av: cssVar('--ok') || '#17834a',
+      av: cssVar('--ok') || '#007a68',
       li: cssVar('--warn') || '#b86e00',
-      fu: cssVar('--bad') || '#c4321f',
-      cl: cssVar('--closed') || '#6b7482',
+      fu: cssVar('--bad') || '#9e1a12',
+      cl: cssVar('--closed') || '#6b6b6b',
     },
   };
 }
