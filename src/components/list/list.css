@@ -1,6 +1,7 @@
 /* List-only condition. Reuses the app's tokens and shared classes (.chip, .btn, .alert, .stats …)
    so it looks like the same product as the map conditions; only the layout is new. */
-.lp-app {
+/* .app.lp-app, not .lp-app, so this wins over app.css (which loads after this file). */
+.app.lp-app {
   grid-template-columns: 1fr;
   grid-template-rows: 1fr;
 }
@@ -444,7 +445,7 @@
   color: var(--accent);
 }
 @media (max-width: 760px) {
-  .lp-app {
+  .app.lp-app {
     grid-template-rows: 1fr;
   }
   .lp-stage {
