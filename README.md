@@ -71,6 +71,24 @@ variable or commit `.env.local` (it's already in `.gitignore`).
 
 The simulator still runs from one teammate's laptop (`npm run simulate`) during tests and demos.
 
+## Deploy (free) on Render
+
+The repo includes a `render.yaml` blueprint for a free static site.
+
+1. [render.com](https://render.com) → sign in with GitHub → **New** → **Blueprint** → pick this repo.
+   Render reads `render.yaml`: build `npm ci && npm run build`, publish `./dist`, branch `main`.
+2. When asked for `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`, leave them empty for demo mode,
+   or paste the Supabase values for live mode. They're baked in at build time, so changing them
+   later needs a redeploy (**Manual Deploy → Clear build cache & deploy**).
+3. Every push to `main` redeploys. The site is at `https://parksmart-campus.onrender.com` (or similar).
+
+No rewrite rules are needed because the app uses hash routes (`/#/admin`). Static sites on Render's
+free plan don't sleep, so the link stays fast for testers.
+
+In demo mode each browser tab runs its own simulator, so the staff console only controls the tab it's
+open in. For usability tests, open `/#/admin` in the participant's own tab (same phone), or use live
+mode so the facilitator's laptop controls every device.
+
 ---
 
 ## Features
