@@ -22,7 +22,8 @@ import type {
 } from '../types';
 
 export type SortKey = 'best' | 'walk' | 'spaces';
-export type ViewMode = '3d' | '2d';
+/** '3d' and '2d' are the map conditions; 'list' is the map-free condition (ListPrototype). */
+export type ViewMode = '3d' | '2d' | 'list';
 
 export interface Focus {
   x: number;

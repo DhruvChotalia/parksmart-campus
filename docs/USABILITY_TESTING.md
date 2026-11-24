@@ -9,11 +9,27 @@ visitors find suitable parking more efficiently while reducing confusion and unn
 | --- | --- |
 | **3D map** + list | Map toggle → 3D |
 | **2D map** + list | Map toggle → 2D |
+| **List only** (no map) | Map toggle → List |
 | Map-first vs destination-first (optional) | Start each task with or without typing a destination |
 
-Use a **within-subjects** design (every participant tries both maps) and swap which map comes first
-for every other participant to cancel out learning effects. Aim for 8–10 participants: students,
-at least one staff member and one person unfamiliar with the campus (visitor persona).
+**List only** is the Figma screen flow (home → search → destination → results → lot → spot → save →
+walk → find my car) built on the same store, data, ranking, occupancy simulation, alerts and staff
+console as the map conditions. Where the maps draw the walking route as a line, the list turns the
+same route into numbered text steps; where you tap a stall on the map to save it, the list uses row
+and stall pickers pre-filled with the same suggested stall. Every number a participant sees is the
+same in all three conditions, so differences come from the presentation, not the prototype's maturity.
+
+Use a **within-subjects** design (every participant tries all three conditions) and rotate the order
+with a Latin square to cancel out learning effects:
+
+| Participant | 1st | 2nd | 3rd |
+| --- | --- | --- | --- |
+| P1, P4, P7, P10 | 3D | 2D | List |
+| P2, P5, P8 | 2D | List | 3D |
+| P3, P6, P9 | List | 3D | 2D |
+
+Aim for 9–12 participants (a multiple of 3): students, at least one staff member and one person
+unfamiliar with the campus (visitor persona).
 
 ## Facilitator setup
 
@@ -31,7 +47,7 @@ at least one staff member and one person unfamiliar with the campus (visitor per
 | T3 | "You're visiting for a campus tour at the Welcome Centre." | Visitor profile, 10:30 AM peak | Picks Lot D or E (visitor lots) |
 | T4 | "You use a wheelchair and are going to the Library." | Accessible on, Lot F set to *Almost full* | Picks a lot with accessible stalls free |
 | T5 | "You've parked. Save where your car is." | Any | Car saved in the right lot |
-| T6 | "Class is over. Find your way back to your car." | Any | Uses Find my car and follows the route |
+| T6 | "Class is over. Find your way back to your car." | Any | Uses Find my car (List: My car tab) and follows the route or steps |
 | T7 | "An alert just arrived. What should you do?" | Staff console: set the participant's lot to *Full* | Notices the alert and switches lots |
 
 ## Measures
@@ -39,8 +55,8 @@ at least one staff member and one person unfamiliar with the campus (visitor per
 - **Task success** (yes / with help / no)
 - **Time on task** (start when the scenario is read, stop when they name the lot)
 - **Errors**: picked an ineligible, full or closed lot; wrong building
-- **SUS** questionnaire after each map condition (below)
-- **Preference**: "Which map would you use every day, and why?"
+- **SUS** questionnaire after each condition (below)
+- **Preference**: "Which version would you use every day, and why?"
 - Think-aloud notes: anything confusing, words they didn't understand
 
 ### System Usability Scale (1 = strongly disagree … 5 = strongly agree)
@@ -60,9 +76,9 @@ Score: odd items → (answer − 1); even items → (5 − answer); sum × 2.5 �
 
 ## Results template
 
-| Participant | Persona | First map | T1 time 3D | T1 time 2D | Errors 3D | Errors 2D | SUS 3D | SUS 2D | Preferred |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| P1 | Student | 3D | | | | | | | |
+| Participant | Persona | Order | T1 time 3D | T1 time 2D | T1 time List | Errors 3D | Errors 2D | Errors List | SUS 3D | SUS 2D | SUS List | Preferred |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| P1 | Student | 3D→2D→List | | | | | | | | | | |
 
 In live mode, `occupancy_log` records the simulated state over time if you need to show what each
 participant saw.

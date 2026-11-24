@@ -1,5 +1,6 @@
 import { Component, lazy, Suspense, type ReactNode } from 'react';
 import CampusMap2D from '../components/map2d/CampusMap2D';
+import ListPrototype from '../components/list/ListPrototype';
 import { FindCarButton, Legend, MapHud, OfflineNotice, PickBanner, Toasts } from '../components/hud/MapHud';
 import { Panel } from '../components/panel/Panel';
 import { useParkStore } from '../store/useParkStore';
@@ -29,6 +30,22 @@ class WebGLBoundary extends Component<{ children: ReactNode }, { failed: boolean
 export default function ParkingApp() {
   const view = useParkStore((s) => s.view);
   const phase = useParkStore((s) => s.phase);
+  // Condition 3: no map at all, just the screen-by-screen panel (same store, data and engine).
+  if (view === 'list')
+    return (
+      <div className="app lp-app">
+        <main className="map lp-stage" aria-label="Campus parking">
+          {phase === 'connecting' ? (
+            <div className="loading">Loading campus parking…</div>
+          ) : (
+            <ListPrototype />
+          )}
+          <MapHud />
+          <Toasts />
+          <OfflineNotice />
+        </main>
+      </div>
+    );
   return (
     <div className="app">
       <Panel />

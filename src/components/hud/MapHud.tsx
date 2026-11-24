@@ -62,6 +62,9 @@ export function MapHud() {
         <button aria-pressed={view === '2d'} onClick={() => setView('2d')}>
           2D
         </button>
+        <button aria-pressed={view === 'list'} onClick={() => setView('list')}>
+          List
+        </button>
       </div>
       <SimClockControl />
       <div className="hud-right">
