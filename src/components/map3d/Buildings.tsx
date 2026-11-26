@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { BUILDINGS, footprints } from '../../data/campus';
 import { useParkStore } from '../../store/useParkStore';
 import type { Building } from '../../types';
+import { Dome } from './Dome';
 import type { ScenePalette } from './palette';
 import { glowTexture, windowTexture } from './textures';
 
@@ -66,9 +67,13 @@ export function Buildings({ pal }: { pal: ScenePalette }) {
   const dest = useParkStore((s) => s.dest);
   return (
     <group>
-      {BUILDINGS.flatMap(footprints).map((b, i) => (
-        <BuildingMesh key={`${b.id}-${i}`} b={b} pal={pal} isDest={dest === b.id} />
-      ))}
+      {BUILDINGS.flatMap(footprints).map((b, i) =>
+        b.id === 'dome' ? (
+          <Dome key={`${b.id}-${i}`} b={b} pal={pal} isDest={dest === b.id} />
+        ) : (
+          <BuildingMesh key={`${b.id}-${i}`} b={b} pal={pal} isDest={dest === b.id} />
+        ),
+      )}
     </group>
   );
 }

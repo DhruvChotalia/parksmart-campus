@@ -92,7 +92,7 @@ export const BUILDINGS: Building[] = [
   bld('d', 'Building D', 'D', [573, 665, 550, 645], 18, ['building d', 'bldg d']),
   bld('e', 'Building E', 'E', [652, 720, 522, 553], 10, ['building e', 'bldg e']),
   bld('k', 'Building K (CITE)', 'K', [598, 740, 705, 765], 16, ['building k', 'bldg k', 'cite']),
-  bld('dome', 'SenecaFields & StingDome', 'Athletics', [852, 952, 362, 525], 22, [
+  bld('dome', 'SenecaFields & StingDome', 'Athletics', [852, 952, 362, 525], 12, [
     'stingdome',
     'senecafields',
     'dome',
