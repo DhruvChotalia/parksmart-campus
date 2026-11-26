@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import * as THREE from 'three';
-import { RING, WORLD, roadRects } from '../../data/campus';
-import { treePositions } from '../../lib/scenery';
+import { ROADS, WORLD, roadRects } from '../../data/campus';
+import { treePositions, WALKWAYS } from '../../lib/scenery';
 import { mulberry32 } from '../../lib/occupancy';
 import type { LotDef } from '../../types';
 import type { ScenePalette } from './palette';
@@ -30,16 +30,18 @@ export function Flat({
 export function Ground({ pal, lots }: { pal: ScenePalette; lots: LotDef[] }) {
   const roads = useMemo(() => roadRects(lots), [lots]);
   const centreLine = useMemo(() => {
-    const X = RING.X;
-    const Z = RING.Z;
     const pts: THREE.Vector3[] = [];
-    [
-      [-X, -Z, X, -Z],
-      [X, -Z, X, Z],
-      [X, Z, -X, Z],
-      [-X, Z, -X, -Z],
-      [0, Z + 6, 0, 175],
-    ].forEach(([a, b, c, d]) => pts.push(new THREE.Vector3(a, 0.09, b), new THREE.Vector3(c, 0.09, d)));
+    for (const { r, line } of ROADS) {
+      if (!line) continue;
+      const [x1, x2, z1, z2] = r;
+      if (x2 - x1 > z2 - z1) {
+        const z = (z1 + z2) / 2;
+        pts.push(new THREE.Vector3(x1, 0.09, z), new THREE.Vector3(x2, 0.09, z));
+      } else {
+        const x = (x1 + x2) / 2;
+        pts.push(new THREE.Vector3(x, 0.09, z1), new THREE.Vector3(x, 0.09, z2));
+      }
+    }
     const g = new THREE.BufferGeometry().setFromPoints(pts);
     const l = new THREE.LineSegments(
       g,
@@ -60,11 +62,14 @@ export function Ground({ pal, lots }: { pal: ScenePalette; lots: LotDef[] }) {
         <Flat key={i} r={r} y={0.04} color={pal.road} />
       ))}
       <primitive object={centreLine} />
-      <Flat r={[-34, 30, -30, 2]} y={0.03} color={pal.plaza} />
-      <Flat r={[-164, 164, -21, -15]} y={0.025} color={pal.walk} />
-      <Flat r={[-4, 2, -104, 104]} y={0.025} color={pal.walk} />
-      <Flat r={[10, 30, -60, -54]} y={0.026} color={pal.walk} />
-      <Flat r={[-56, -34, -14, -8]} y={0.026} color={pal.walk} />
+      {WALKWAYS.map((r, i) => (
+        <Flat
+          key={`w${i}`}
+          r={r}
+          y={i === 0 ? 0.03 : 0.025 + i * 0.001}
+          color={i === 0 ? pal.plaza : pal.walk}
+        />
+      ))}
     </group>
   );
 }

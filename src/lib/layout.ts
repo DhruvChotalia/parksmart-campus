@@ -63,10 +63,11 @@ export function buildLot(def: LotDef): Lot {
     const startNearCore = horiz ? Math.abs(first.x) < Math.abs(last.x) : Math.abs(first.z) < Math.abs(last.z);
     const ordered = startNearCore ? row : [...row].reverse();
     for (let i = 0; i < def.acc && i < ordered.length; i++) ordered[i].type = 'acc';
-    for (let i = 0; i < def.ev; i++) {
-      const s = ordered[ordered.length - 1 - i];
-      if (s && s.type === 'reg') s.type = 'ev';
-    }
+    // EV stalls fill the far end of that row first, then spill onto the next rows when a small
+    // lot has more chargers than one row can hold (e.g. the short-term lot P2).
+    const others = stalls.filter((s) => s.row !== coreRow);
+    const evOrder = [...[...ordered].reverse(), ...others].filter((s) => s.type === 'reg');
+    evOrder.slice(0, def.ev).forEach((s) => (s.type = 'ev'));
   }
 
   return {
@@ -83,4 +84,5 @@ export function buildLot(def: LotDef): Lot {
   };
 }
 
-export const stallLabel = (lot: Lot, s: Stall) => `${lot.id}${s.row + 1}-${s.num}`;
+/** e.g. "P3 R4-12": lot P3, row 4, stall 12 (lot ids contain digits, so the row needs a prefix). */
+export const stallLabel = (lot: Lot, s: Stall) => `${lot.id} R${s.row + 1}-${s.num}`;

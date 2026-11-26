@@ -1,5 +1,5 @@
 import { Html } from '@react-three/drei';
-import { BUILDINGS, STATUS_NAME } from '../../data/campus';
+import { BUILDINGS, ROADS, STATUS_NAME } from '../../data/campus';
 import { stallLabel } from '../../lib/layout';
 import { lotInfo } from '../../lib/ranking';
 import { useParkStore } from '../../store/useParkStore';
@@ -49,6 +49,22 @@ export function Labels() {
       {lots.map((l) => (
         <LotPin key={l.id} lot={l} />
       ))}
+      {ROADS.filter((r) => r.name).map(({ name, r: [x1, x2, z1, z2] }) => {
+        const vertical = z2 - z1 > x2 - x1;
+        const x = vertical ? (x1 + x2) / 2 : x1 + (x2 - x1) * 0.42;
+        const z = vertical ? z1 + (z2 - z1) * 0.55 : (z1 + z2) / 2;
+        return (
+          <Html
+            key={name!}
+            position={[x, 1, z]}
+            center
+            zIndexRange={[5, 0]}
+            style={{ pointerEvents: 'none' }}
+          >
+            <div className="rlabel">{name}</div>
+          </Html>
+        );
+      })}
       {BUILDINGS.map((b) => (
         <Html
           key={b.id}

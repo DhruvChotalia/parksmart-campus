@@ -22,7 +22,8 @@ import type {
 } from '../types';
 
 export type SortKey = 'best' | 'walk' | 'spaces';
-export type ViewMode = '3d' | '2d';
+/** '3d' and '2d' are the map conditions; 'list' is the map-free condition (ListPrototype). */
+export type ViewMode = '3d' | '2d' | 'list';
 
 export interface Focus {
   x: number;
@@ -197,7 +198,8 @@ export const useParkStore = create<ParkState>((set, get) => {
     broadcasts: [],
     heartbeat: 0,
     profile: storage.get<Profile>('profile', { permit: 'student', accessible: false }),
-    dest: storage.get<string | null>('dest', null),
+    // A destination saved before the campus map changed may no longer exist.
+    dest: ((d) => (d && buildingById[d] ? d : null))(storage.get<string | null>('dest', null)),
     selected: null,
     sort: 'best',
     filters: { ev: false, hideFull: false },
@@ -414,10 +416,10 @@ export const useParkStore = create<ParkState>((set, get) => {
       get().setClock({ minute: 525, speed: 2.4, running: true });
       setTimeout(() => {
         resetStatusBaseline();
-        get().setDest('aca');
+        get().setDest('d');
         get().toast({
-          title: 'Harleen · 9:00 AM class in Academic Hall',
-          body: 'Student permit. ParkSmart ranks lots by walk time and live space, and warns that Lots C and F are staff-only.',
+          title: 'Harleen · 9:00 AM class in Building D',
+          body: 'Term permit. ParkSmart ranks lots by walk time and live space, and warns that P2 and P10 are short-term only.',
           severity: 'info',
         });
       }, 120);

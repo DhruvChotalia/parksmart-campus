@@ -19,6 +19,8 @@ export interface Building extends Rect {
   code: string;
   h: number;
   aliases: string[];
+  /** Extra footprint rectangles for L-shaped buildings (drawn and blocking, but one label). */
+  wings?: Rect[];
 }
 
 /** A lot as stored in the database / seed data. */

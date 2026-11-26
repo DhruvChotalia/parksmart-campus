@@ -1,0 +1,19 @@
+# Render Blueprint: deploys ParkSmart Campus as a free static site.
+# Render → New → Blueprint → pick this repo. See README "Deploy (free) on Render".
+services:
+  - type: web
+    name: parksmart-campus
+    runtime: static
+    branch: main
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    pullRequestPreviewsEnabled: false
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      # Leave both unset for demo mode (in-browser simulator, no backend needed).
+      # Set them in the Render dashboard for live mode with Supabase.
+      - key: VITE_SUPABASE_URL
+        sync: false
+      - key: VITE_SUPABASE_ANON_KEY
+        sync: false
