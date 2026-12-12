@@ -367,7 +367,11 @@ export const useParkStore = create<ParkState>((set, get) => {
       }
       const lot = lotById[car.lotId];
       const s = lot.stalls[car.stall];
-      const from = buildingById[dest ?? 'stu'];
+      // Walk back from the destination, or from the nearest building if none was chosen.
+      const mid = (b: Building) => Math.hypot((b.x1 + b.x2) / 2 - s.x, (b.z1 + b.z2) / 2 - s.z);
+      const from =
+        (dest && buildingById[dest]) ||
+        BUILDINGS.filter((b) => !b.name.includes('Closed')).reduce((a, b) => (mid(b) < mid(a) ? b : a));
       const r = routeTo(s.x, s.z, from);
       set({ selected: null });
       if (r) {
@@ -376,7 +380,7 @@ export const useParkStore = create<ParkState>((set, get) => {
       } else get().focusOn(s.x, s.z, 100);
       get().toast({
         title: `Your car: ${lot.name}, ${stallLabel(lot, s)}`,
-        body: r ? `${r.minutes} min walk from ${from.name}. Follow the blue line.` : undefined,
+        body: r ? `${r.minutes} min walk from ${from.name}. Follow the red line.` : undefined,
         severity: 'info',
       });
     },

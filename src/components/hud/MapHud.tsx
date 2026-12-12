@@ -48,24 +48,11 @@ export function SimClockControl() {
 }
 
 export function MapHud() {
-  const view = useParkStore((s) => s.view);
-  const setView = useParkStore((s) => s.setView);
   const alertsOn = useParkStore((s) => s.alertsOn);
   const setAlertsOn = useParkStore((s) => s.setAlertsOn);
   const resetFocus = useParkStore((s) => s.resetFocus);
   return (
     <div className="hud">
-      <div className="card viewseg" role="group" aria-label="Map view">
-        <button aria-pressed={view === '3d'} onClick={() => setView('3d')}>
-          3D
-        </button>
-        <button aria-pressed={view === '2d'} onClick={() => setView('2d')}>
-          2D
-        </button>
-        <button aria-pressed={view === 'list'} onClick={() => setView('list')}>
-          List
-        </button>
-      </div>
       <SimClockControl />
       <div className="hud-right">
         <button

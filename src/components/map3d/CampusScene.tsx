@@ -18,6 +18,8 @@ export default function CampusScene() {
   const cancelPick = useParkStore((s) => s.cancelPick);
   return (
     <Canvas
+      // Keeps map labels (drei <Html>) stacked below alerts and other overlays.
+      style={{ isolation: 'isolate' }}
       shadows
       dpr={[1, 2]}
       camera={{ position: [-40, 300, 330], fov: 38, near: 1, far: 4000 }}

@@ -134,7 +134,7 @@ function EditLotModal({ lot, onClose }: { lot: Lot; onClose: () => void }) {
             <textarea
               value={closure}
               onChange={(e) => setClosure(e.target.value)}
-              placeholder="Closed for snow clearing until 2 PM. Use Lot B."
+              placeholder="Closed for snow clearing until 2 PM. Use Lot P4."
             />
           </label>
         )}
@@ -209,7 +209,7 @@ function BroadcastForm() {
         <input
           value={title}
           onChange={(e) => setTitle(e.target.value)}
-          placeholder="Lot B entrance blocked until 10 AM"
+          placeholder="Lot P3 entrance blocked until 10 AM"
           required
           maxLength={80}
         />
@@ -219,7 +219,7 @@ function BroadcastForm() {
         <textarea
           value={body}
           onChange={(e) => setBody(e.target.value)}
-          placeholder="Use the Lot B north entrance from the ring road."
+          placeholder="Use the Lot P3 entrance from Premier Davis Blvd."
           maxLength={240}
         />
       </label>
